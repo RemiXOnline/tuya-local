@@ -25,9 +25,29 @@ entities:
         range:
           min: 25
           max: 194
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: "C"
+                range:
+                  min: 25
+                  max: 90
+              - dps_val: "F"
+                range:
+                  min: 77
+                  max: 194
       - id: 3
         name: current_temperature
         type: integer
+      - id: 107
+        name: temperature_unit
+        type: string
+        optional: true
+        mapping:
+          - dps_val: "C"
+            value: C
+          - dps_val: "F"
+            value: F
       - id: 105
         type: integer
         name: hvac_action
